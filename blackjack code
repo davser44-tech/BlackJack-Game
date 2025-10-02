@@ -1,0 +1,70 @@
+import random
+import art
+
+cards = [[1, 11], 2, 3, 4, 5, 6, 7, 8, 9, 10 ,10, 10, 10]
+
+total = {
+    "pcards" : [],
+    "ccards" : []
+}
+
+def total_score(hand):
+    score = 0
+    for card in hand:
+        score += card
+    return score
+
+def outcomes(tp, tc):
+    if tc > 21:
+        print("---------You Win!---------")
+    elif tp > tc:
+        print("---------You Win!---------")
+    elif tc > tp:
+        print("---------You Lose!---------")
+    elif tc == tp:
+        print("---------It's a draw!---------")
+
+def hit_or_pass():
+    response1 = input("Type 'y' to get another card, type 'n' to pass: ")
+    if response1 == 'n':
+        while total_score(total["ccards"]) <= 17:
+            total["ccards"].append(random.choice(cards))
+        print(f"\tYour final hand: {total["pcards"]}, final score: {total_score(total["pcards"])}")
+        print(f"\tComputer's final hand: {total["ccards"]}, final score: {total_score(total["ccards"])}")
+        outcomes(total_score(total["pcards"]), total_score(total["ccards"]))
+    if response1 == 'y':
+        total["pcards"].append(random.choice(cards))
+        if total_score(total["pcards"]) > 21:
+            print(f"\tYour final hand: {total["pcards"]}, final score: {total_score(total["pcards"])}")
+            total["ccards"].append(random.choice(cards))
+            print(f"\tComputer's final hand: {total["ccards"]}, final score: {total_score(total["ccards"])}")
+            print("---------You Lose!---------")
+        elif total_score(total["pcards"]) == 21 and total_score(total["ccards"]) != 21:
+            print(f"\tYour final hand: {total["pcards"]}, final score: {total_score(total["pcards"])}")
+            total["ccards"].append(random.choice(cards))
+            print(f"\tComputer's final hand: {total["ccards"]}, final score: {total_score(total["ccards"])}")
+            print("----------You Win!---------")
+        else:
+            print(f"\tYour cards: {total["pcards"]}, current score: {total_score(total["pcards"])}")
+            print(f"\tComputer's first hand: {total["ccards"]}, current score: {total_score(total["ccards"])}")
+            hit_or_pass()
+
+
+response = input("Do you want to play a game of Blackjack? Type 'y' or 'n': ").lower()
+
+while response == 'y':
+    print("\n" * 20)
+    total["pcards"].clear()
+    total["ccards"].clear()
+    print(art.logo)
+    total["pcards"].append(random.choice(cards))
+    total["pcards"].append(random.choice(cards))
+    total["ccards"].append(random.choice(cards))
+
+    print(f"\tYour cards: {total["pcards"]}, current score: {total_score(total["pcards"])}")
+    print(f"\tComputer's first card: {total["ccards"]}")
+
+    hit_or_pass()
+    response = input("Do you want to play a game of Blackjack? Type 'y' or 'n': ").lower()
+
+
